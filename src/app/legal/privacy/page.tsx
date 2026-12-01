@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
                 The Short Version
               </CardTitle>
               <CardDescription>
-                SnapShark has two parts, and they treat your data differently
+                The website and the iPhone app treat your data differently
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -64,26 +64,81 @@ export default function PrivacyPolicyPage() {
                   </h3>
                   <p className="text-sm text-green-700 dark:text-green-400">
                     Conversion, resizing, background removal, and underwater
-                    correction all run inside your browser. Those images are
-                    never uploaded to us and we cannot see them.
+                    correction run inside your browser, and the iOS app does
+                    the same on the phone. Those images are never uploaded to
+                    us and we cannot see them.
                   </p>
                 </div>
                 <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
                   <h3 className="font-semibold text-blue-800 dark:text-blue-300 mb-2">
-                    The Logbook is stored on our servers
+                    The website Logbook is stored on our servers
                   </h3>
                   <p className="text-sm text-blue-700 dark:text-blue-400">
-                    If you choose to save a dive, we store the place, date,
-                    notes, any optional dive details, and any photos you attach,
-                    so your logbook works across devices.
+                    If you choose to save a dive on the website, we store the
+                    place, date, notes, any optional dive details, and any
+                    photos you attach, so that logbook works across browsers.
                   </p>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground">
-                You can export or permanently delete your Logbook at any time
-                from your account page. Deleting your account deletes your
-                Logbook with it.
+                You can export or permanently delete your website Logbook at
+                any time from your account page. Deleting your account deletes
+                that Logbook with it.
               </p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-teal-200 dark:border-teal-800">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-teal-600" />
+                The iPhone and iPad app
+              </CardTitle>
+              <CardDescription>
+                SnapShark on iOS is a separate copy of your dives, kept on the
+                device
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <h3 className="font-semibold mb-1">Photos and dives stay on the phone</h3>
+                <p className="text-sm text-muted-foreground">
+                  Colour correction, background removal, format conversion, and
+                  the dive logbook in the iOS app run on that iPhone or iPad.
+                  Photos and dive entries are not uploaded to SnapShark. Signing
+                  in does not copy them to the website Logbook.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1">Location only when you pin a dive</h3>
+                <p className="text-sm text-muted-foreground">
+                  The app asks for your location only when you tap Use my
+                  location while logging a dive. That coordinate is saved in the
+                  on-device logbook. We do not receive it.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1">The account is optional</h3>
+                <p className="text-sm text-muted-foreground">
+                  You can sign in with Google or Apple through Clerk, using the
+                  same SnapShark account as this website. We receive the name
+                  and email address the provider shares. Apple may give us a
+                  private relay address instead of your real email. You can
+                  sign out or delete the account in the app. Deleting it also
+                  deletes the website Logbook. Photos and dives stored only on
+                  the device stay there until you delete them or delete the app.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1">Payment is handled by Apple</h3>
+                <p className="text-sm text-muted-foreground">
+                  SnapShark Pro in the iOS app is a subscription billed by
+                  Apple. We do not receive your card number. A website
+                  subscription billed by Stripe does not unlock Pro on iPhone
+                  or iPad. Manage or cancel the Apple subscription in Settings,
+                  Apple Account, Subscriptions.
+                </p>
+              </div>
             </CardContent>
           </Card>
 
@@ -169,10 +224,17 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h3 className="font-semibold mb-2">Billing information</h3>
                 <ul className="text-sm text-muted-foreground space-y-1 ml-4">
-                  <li>• Subscription status and billing history (held by Stripe)</li>
                   <li>
-                    • Payment card details are collected and stored by Stripe,
-                    never by us
+                    • Website subscription status and billing history (held by
+                    Stripe)
+                  </li>
+                  <li>
+                    • Payment card details for the website are collected and
+                    stored by Stripe, never by us
+                  </li>
+                  <li>
+                    • SnapShark Pro on iPhone and iPad is billed by Apple. We
+                    do not receive the card number
                   </li>
                 </ul>
                 <p className="text-sm text-muted-foreground mt-2">
@@ -260,8 +322,11 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h3 className="font-semibold mb-1">Location data you enter</h3>
                 <p className="text-sm text-muted-foreground">
-                  We do not use your device&apos;s GPS. Dive locations are only
-                  the coordinates of pins that you place on the map yourself.
+                  On the website we do not use your device&apos;s GPS. Dive
+                  locations are only the coordinates of pins that you place on
+                  the map yourself. In the iOS app, location is used only when
+                  you tap Use my location to pin a dive, and that coordinate
+                  stays on the device.
                 </p>
               </div>
             </CardContent>
@@ -467,7 +532,10 @@ export default function PrivacyPolicyPage() {
                     other&apos;s private entries. Share links are the exception:
                     they only work for the trip or place you chose to publish
                   </li>
-                  <li>• Payments handled by Stripe; we never see card details</li>
+                  <li>
+                    • Website payments are handled by Stripe. iOS app payments
+                    are handled by Apple. We never see card details
+                  </li>
                 </ul>
               </div>
               <div>

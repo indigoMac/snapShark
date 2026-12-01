@@ -22,7 +22,7 @@ export const LEGAL = {
   },
   minimumAge: 16,
   /** Bump when the policy text materially changes. */
-  privacyLastUpdated: '4 September 2026',
+  privacyLastUpdated: '1 December 2026',
   termsLastUpdated: '4 September 2026',
 } as const;
 
@@ -36,9 +36,17 @@ export const SUB_PROCESSORS = [
   },
   {
     name: 'Stripe',
-    purpose: 'Subscription payments and billing',
+    purpose:
+      'Website subscription payments and billing. The iPhone and iPad app does not use Stripe.',
     data: 'Billing details and payment method (held by Stripe, not by us)',
     url: 'https://stripe.com/privacy',
+  },
+  {
+    name: 'Apple',
+    purpose:
+      'Sign in with Apple, and SnapShark Pro billing in the iPhone and iPad app',
+    data: 'Apple Account identifier and, if you share them, your name and email. Apple may give us a private relay address instead of your real email. Card details stay with Apple.',
+    url: 'https://www.apple.com/legal/privacy/',
   },
   {
     name: 'Neon',
