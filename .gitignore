@@ -82,6 +82,8 @@ logs_result.csv
 
 # clerk configuration (can include secrets)
 /.clerk/
+ios/SnapShark/ClerkPublishableKey.swift
+ios/SnapShark/clerk-production-key.txt
 
 # env files (keep the example committed)
 .env*

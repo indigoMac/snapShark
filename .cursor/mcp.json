@@ -1,0 +1,56 @@
+{
+  "mcpServers": {
+    "xcode-tools": {
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    },
+    "MobileBuildMCP": {
+      "command": "${workspaceFolder}/.cursor/scripts/npx.sh",
+      "args": ["-y", "mobilebuildmcp@latest", "mcp"]
+    },
+    "ASC-Core": {
+      "command": "${workspaceFolder}/.cursor/scripts/npx.sh",
+      "args": ["-y", "@erayendes/asc-mcp@3.3.0", "core"],
+      "env": {
+        "ASC_NO_UPDATE_CHECK": "1",
+        "ASC_RATE_LIMIT_PER_HOUR": "900"
+      }
+    },
+    "ASC-Distribution": {
+      "command": "${workspaceFolder}/.cursor/scripts/npx.sh",
+      "args": [
+        "-y",
+        "@erayendes/asc-mcp@3.3.0",
+        "distribution:version,publish,builds,app-review-information"
+      ],
+      "env": {
+        "ASC_NO_UPDATE_CHECK": "1",
+        "ASC_RATE_LIMIT_PER_HOUR": "900"
+      }
+    },
+    "ASC-TestFlight": {
+      "command": "${workspaceFolder}/.cursor/scripts/npx.sh",
+      "args": [
+        "-y",
+        "@erayendes/asc-mcp@3.3.0",
+        "testflight:groups,test-builds,external-testing"
+      ],
+      "env": {
+        "ASC_NO_UPDATE_CHECK": "1",
+        "ASC_RATE_LIMIT_PER_HOUR": "900"
+      }
+    },
+    "ASC-Monetization": {
+      "command": "${workspaceFolder}/.cursor/scripts/npx.sh",
+      "args": [
+        "-y",
+        "@erayendes/asc-mcp@3.3.0",
+        "monetization:subscription"
+      ],
+      "env": {
+        "ASC_NO_UPDATE_CHECK": "1",
+        "ASC_RATE_LIMIT_PER_HOUR": "900"
+      }
+    }
+  }
+}
