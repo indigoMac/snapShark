@@ -27,11 +27,15 @@ struct AccountView: View {
                         if let product = store.product, !store.isPro {
                             LabeledContent("Monthly", value: product.displayPrice)
                         }
-                        if store.isPro {
+                        if store.isPro && store.billing != .website {
                             Button("Manage subscription") {
                                 Task { await store.manageSubscription() }
                             }
-                        } else {
+                        }
+                        if store.isPro && (store.billing == .website || store.billing == .both) {
+                            Link("Manage website plan", destination: AccountLinks.account)
+                        }
+                        if !store.isPro {
                             Button {
                                 showPaywall = true
                             } label: {
@@ -44,7 +48,7 @@ struct AccountView: View {
                     }
                     .padding(.vertical, 6)
                 } footer: {
-                    Text(store.statusMessage ?? "SnapShark Pro is billed by Apple. Photos stay on this iPhone.")
+                    Text(store.statusMessage ?? planFooter)
                 }
 
                 accountSection
@@ -71,6 +75,8 @@ struct AccountView: View {
             .navigationTitle("Account")
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .environment(clerk)
+                    .environment(store)
             }
             .confirmationDialog(
                 "Delete this SnapShark account?",
@@ -98,7 +104,7 @@ struct AccountView: View {
         } header: {
             Text("SnapShark account")
         } footer: {
-            Text("Photos and dives in this app stay on this iPhone. Signing in does not upload them.")
+            Text("Photos and dives in this app stay on this \(ThisDevice.name). Signing in does not upload them. It unlocks Pro when this account already pays for it.")
         }
     }
 
@@ -143,7 +149,7 @@ struct AccountView: View {
 
     private var signedOut: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Same account as snap-shark.com.")
+            Text("Same account as snap-shark.com. Sign in to use Pro you already pay for on the website.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -181,6 +187,17 @@ struct AccountView: View {
             }
         }
         .listRowBackground(Color.clear)
+    }
+
+    private var planFooter: String {
+        switch store.billing {
+        case .website:
+            return "SnapShark Pro is already paid on snap-shark.com. You will not be charged again on this \(ThisDevice.name)."
+        case .both:
+            return "This account is paying both Apple and snap-shark.com. Cancel the plan you do not want. Pro stays on until that plan ends."
+        case .apple, .none:
+            return "SnapShark Pro is billed by Apple. Photos stay on this \(ThisDevice.name)."
+        }
     }
 
     private var photoCount: String {
@@ -324,6 +341,7 @@ struct AccountView: View {
 private enum AccountLinks {
     static let privacy = URL(string: "https://www.snap-shark.com/legal/privacy")!
     static let support = URL(string: "https://www.snap-shark.com/about")!
+    static let account = URL(string: "https://www.snap-shark.com/account")!
 }
 
 /// Matches Clerk's Apple request nonce so the identity token is accepted.

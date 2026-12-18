@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Write the iOS Clerk publishable keys and associated domains from .env.
+"""Write the iOS Clerk publishable keys and associated domains.
 
 Debug builds use NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY. Release builds use
-CLERK_IOS_PUBLISHABLE_KEY when it is present. Never prints either key.
+CLERK_IOS_PUBLISHABLE_KEY when it is present. Values come from the
+environment first, then .env. Never prints either key.
+
+Xcode Cloud has no .env. Set CLERK_IOS_PUBLISHABLE_KEY on the workflow,
+then ci_post_clone.sh runs this with --keys-only.
 """
 
 import base64
+import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,6 +21,9 @@ ENTITLEMENTS_PATH = ROOT / "ios" / "Config" / "SnapShark.entitlements"
 
 
 def env_value(name: str) -> str | None:
+    value = os.environ.get(name, "").strip().strip('"').strip("'")
+    if value:
+        return value
     if not ENV_PATH.exists():
         return None
     for line in ENV_PATH.read_text().splitlines():
@@ -25,11 +34,13 @@ def env_value(name: str) -> str | None:
     return None
 
 
-def publishable_key(name: str) -> str:
+def optional_key(name: str) -> str | None:
     value = env_value(name)
-    if value and value.startswith("pk_"):
-        return value
-    raise SystemExit(f"{name} is missing from .env")
+    if value is None:
+        return None
+    if not value.startswith("pk_"):
+        raise SystemExit(f"{name} must be a Clerk publishable key")
+    return value
 
 
 def frontend_host(key: str) -> str:
@@ -50,13 +61,19 @@ def associated_domains(hosts: list[str]) -> str:
 
 
 def main() -> None:
-    development = publishable_key("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY")
-    release = env_value("CLERK_IOS_PUBLISHABLE_KEY")
-    if release and not release.startswith("pk_"):
-        raise SystemExit("CLERK_IOS_PUBLISHABLE_KEY must be a Clerk publishable key")
-    if not release:
+    keys_only = "--keys-only" in sys.argv
+    development = optional_key("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY")
+    release = optional_key("CLERK_IOS_PUBLISHABLE_KEY")
+    if release is None and development is None:
+        raise SystemExit(
+            "CLERK_IOS_PUBLISHABLE_KEY is missing. "
+            "Add it to .env for a local build, or to the Xcode Cloud workflow for Archive."
+        )
+    if release is None:
         release = development
         print("Release build is using the development SnapShark account")
+    if development is None:
+        development = release
     hosts = [frontend_host(development), frontend_host(release)]
     KEY_PATH.write_text(
         "\n".join(
@@ -73,6 +90,9 @@ def main() -> None:
             ]
         )
     )
+    if keys_only:
+        print("wrote Clerk publishable keys")
+        return
     ENTITLEMENTS_PATH.write_text(
         f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

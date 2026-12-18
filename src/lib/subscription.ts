@@ -1,13 +1,7 @@
 import { prisma } from './db';
+import { isProStatus } from './pro-status';
 
-/**
- * Stripe subscription statuses that grant Pro access.
- *
- * `past_due` is deliberately excluded: the grace-period messaging in the app
- * handles that case, and access should not silently continue after payment
- * stops working.
- */
-const PRO_STATUSES = ['active', 'trialing'] as const;
+export { isProStatus };
 
 export type SubscriptionSnapshot = {
   clerkUserId: string;
@@ -17,13 +11,6 @@ export type SubscriptionSnapshot = {
   currentPeriodEnd?: Date | null;
   cancelAtPeriodEnd?: boolean;
 };
-
-export function isProStatus(status?: string | null): boolean {
-  return (
-    typeof status === 'string' &&
-    (PRO_STATUSES as readonly string[]).includes(status)
-  );
-}
 
 /**
  * Writes the latest Stripe subscription state onto the user record, creating the

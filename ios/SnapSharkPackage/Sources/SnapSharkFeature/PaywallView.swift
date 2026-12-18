@@ -1,8 +1,10 @@
+import ClerkKit
 import StoreKit
 import SwiftUI
 
 @MainActor
 struct PaywallView: View {
+    @Environment(Clerk.self) private var clerk
     @Environment(ProStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
@@ -22,7 +24,10 @@ struct PaywallView: View {
                         benefit("Full-size export", detail: "Free export is 2048px on the long edge. Pro keeps the original size.")
                     }
 
-                    if let product = store.product {
+                    if store.isPro {
+                        Text(alreadyPro)
+                            .foregroundStyle(.secondary)
+                    } else if let product = store.product {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(product.displayName)
                                 .font(.headline)
@@ -43,6 +48,12 @@ struct PaywallView: View {
                         .accessibilityIdentifier("subscribeButton")
                     } else {
                         Text(store.statusMessage ?? "The Pro price will show here when the subscription is on the App Store.")
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if clerk.user == nil, !store.isPro {
+                        Text("Already paying on snap-shark.com? Sign in with the same account and Pro unlocks here.")
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
 
@@ -74,6 +85,15 @@ struct PaywallView: View {
                     Button("Close") { dismiss() }
                 }
             }
+        }
+    }
+
+    private var alreadyPro: String {
+        switch store.billing {
+        case .website, .both:
+            return "SnapShark Pro is already active on this account. You will not be charged again."
+        case .apple, .none:
+            return "SnapShark Pro is already active on this Apple Account."
         }
     }
 

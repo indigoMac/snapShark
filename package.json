@@ -17,6 +17,7 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@apple/app-store-server-library": "^1.6.0",
     "@clerk/nextjs": "^6.31.6",
     "@mediapipe/selfie_segmentation": "^0.1.1675465747",
     "@prisma/client": "^5.19.1",

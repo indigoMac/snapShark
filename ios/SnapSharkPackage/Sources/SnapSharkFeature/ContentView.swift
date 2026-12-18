@@ -34,6 +34,9 @@ public struct ContentView: View {
         .tint(Sea.teal)
         .preferredColorScheme(.dark)
         .modifier(PinTabBar())
+        .background {
+            AccountEntitlementSync()
+        }
         .environment(store)
         .environment(Clerk.shared)
         .modelContainer(for: [DiveTrip.self, DiveSite.self, DiveEntry.self, DivePhoto.self])
@@ -43,6 +46,20 @@ public struct ContentView: View {
         .task {
             await store.start()
         }
+    }
+}
+
+private struct AccountEntitlementSync: View {
+    @Environment(Clerk.self) private var clerk
+    @Environment(ProStore.self) private var store
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .accessibilityHidden(true)
+            .task(id: clerk.user?.id) {
+                await store.syncAccount()
+            }
     }
 }
 

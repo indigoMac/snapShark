@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { stripe, STRIPE_CONFIG, isAllowedPriceId } from '@/lib/stripe';
 import { RATE_LIMITS, createRateLimitHeaders } from '@/lib/rate-limit';
 import { trackPaymentError, trackAPIError } from '@/lib/error-tracking';
+import { getEntitlements } from '@/lib/entitlements';
 
 export async function POST(req: NextRequest) {
   try {
@@ -28,6 +29,14 @@ export async function POST(req: NextRequest) {
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const entitlements = await getEntitlements();
+    if (entitlements.isPro) {
+      return NextResponse.json(
+        { error: 'SnapShark Pro is already active on this account.' },
+        { status: 409 }
+      );
     }
 
     if (!stripe) {

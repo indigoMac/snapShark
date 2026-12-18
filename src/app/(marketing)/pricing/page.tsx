@@ -15,7 +15,7 @@ import { STRIPE_CONFIG } from '@/lib/stripe';
 import { FREE_COLOUR_BATCH_LIMIT, FREE_PHOTO_LIMIT } from '@/lib/plan';
 
 export default function PricingPage() {
-  const { upgradeToPro, isPro } = usePaywall();
+  const { upgradeToPro, isPro, billing } = usePaywall();
 
   const handleUpgrade = (plan: 'monthly' | 'yearly') => {
     const priceId =
@@ -153,6 +153,18 @@ export default function PricingPage() {
               >
                 {isPro ? 'Current Plan' : 'Monthly - £3/month'}
               </Button>
+              {isPro && billing === 'apple' && (
+                <p className="text-sm text-[#9bb8b3]">
+                  SnapShark Pro is billed by Apple. You will not be charged
+                  again here.
+                </p>
+              )}
+              {isPro && billing === 'both' && (
+                <p className="text-sm text-[#9bb8b3]">
+                  This account is paying Apple and the website. Cancel the
+                  plan you do not want.
+                </p>
+              )}
             </div>
           </CardContent>
         </Card>

@@ -4,7 +4,11 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   experimental: {
-    serverComponentsExternalPackages: ['pica'],
+    serverComponentsExternalPackages: ['pica', '@apple/app-store-server-library'],
+  },
+  outputFileTracingIncludes: {
+    '/api/account/apple-subscription': ['./src/lib/apple/certs/**/*'],
+    '/api/apple/notifications': ['./src/lib/apple/certs/**/*'],
   },
   webpack: (config, { isServer }) => {
     // Handle WASM files for image processing

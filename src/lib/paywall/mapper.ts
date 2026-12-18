@@ -42,6 +42,7 @@ export function mapUserToPaywallState(user: MetadataSource): PaywallState {
 
   return {
     isPro,
+    billing: 'none',
     hasTrialAvailable: true,
     trialUsed: false,
     subscriptionStatus,

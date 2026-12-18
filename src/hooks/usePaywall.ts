@@ -61,6 +61,7 @@ export function usePaywall() {
 
         const entitlements = (await res.json()) as {
           isPro: boolean;
+          billing?: PaywallState['billing'];
           subscriptionStatus: string | null;
           currentPeriodEnd: string | null;
           cancelAtPeriodEnd: boolean;
@@ -70,6 +71,7 @@ export function usePaywall() {
         setPaywallState((prev) => ({
           ...prev,
           isPro: entitlements.isPro,
+          billing: entitlements.billing ?? (entitlements.isPro ? 'website' : 'none'),
           subscriptionStatus:
             entitlements.subscriptionStatus ?? prev.subscriptionStatus,
           currentPeriodEnd:
@@ -147,6 +149,7 @@ export function usePaywall() {
   return {
     // State
     isPro: paywallState.isPro, // Use state that gets updated via useEffect
+    billing: paywallState.billing,
     hasTrialAvailable: paywallState.hasTrialAvailable,
     trialUsed: paywallState.trialUsed,
     subscriptionStatus: paywallState.subscriptionStatus,

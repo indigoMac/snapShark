@@ -22,7 +22,7 @@ export const LEGAL = {
   },
   minimumAge: 16,
   /** Bump when the policy text materially changes. */
-  privacyLastUpdated: '1 December 2026',
+  privacyLastUpdated: '15 December 2026',
   termsLastUpdated: '4 September 2026',
 } as const;
 
@@ -37,7 +37,7 @@ export const SUB_PROCESSORS = [
   {
     name: 'Stripe',
     purpose:
-      'Website subscription payments and billing. The iPhone and iPad app does not use Stripe.',
+      'Website subscription payments and billing. The iPhone and iPad app does not take payment through Stripe. An active website subscription unlocks SnapShark Pro in the app when you sign in with the same account.',
     data: 'Billing details and payment method (held by Stripe, not by us)',
     url: 'https://stripe.com/privacy',
   },
@@ -45,7 +45,7 @@ export const SUB_PROCESSORS = [
     name: 'Apple',
     purpose:
       'Sign in with Apple, and SnapShark Pro billing in the iPhone and iPad app',
-    data: 'Apple Account identifier and, if you share them, your name and email. Apple may give us a private relay address instead of your real email. Card details stay with Apple.',
+    data: 'Apple Account identifier and, if you share them, your name and email. Apple may give us a private relay address instead of your real email. For SnapShark Pro we store the App Store subscription identifier and renewal date so the same plan unlocks the website. Card details stay with Apple.',
     url: 'https://www.apple.com/legal/privacy/',
   },
   {

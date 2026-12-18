@@ -1,3 +1,7 @@
+import type { ProBilling } from '@/lib/billing';
+
+export type { ProBilling };
+
 export type PaywallFeature =
   | 'batch'
   | 'colour-batch'
@@ -9,6 +13,7 @@ export type PaywallFeature =
 
 export interface PaywallState {
   isPro: boolean;
+  billing: ProBilling;
   hasTrialAvailable: boolean;
   trialUsed: boolean;
   subscriptionStatus?: string;

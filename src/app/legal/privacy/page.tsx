@@ -130,13 +130,16 @@ export default function PrivacyPolicyPage() {
                 </p>
               </div>
               <div>
-                <h3 className="font-semibold mb-1">Payment is handled by Apple</h3>
+                <h3 className="font-semibold mb-1">One Pro plan</h3>
                 <p className="text-sm text-muted-foreground">
-                  SnapShark Pro in the iOS app is a subscription billed by
-                  Apple. We do not receive your card number. A website
-                  subscription billed by Stripe does not unlock Pro on iPhone
-                  or iPad. Manage or cancel the Apple subscription in Settings,
-                  Apple Account, Subscriptions.
+                  SnapShark Pro is one subscription. You can pay Apple in the
+                  iPhone or iPad app, or pay on this website. Sign in with the
+                  same account and Pro unlocks in both places, so you are not
+                  charged a second time. We store the App Store subscription
+                  identifier and its renewal date for that check. We do not
+                  receive your card number. Cancel an Apple subscription in
+                  Settings, Apple Account, Subscriptions. Cancel a website
+                  subscription from your account page.
                 </p>
               </div>
             </CardContent>
@@ -233,8 +236,9 @@ export default function PrivacyPolicyPage() {
                     stored by Stripe, never by us
                   </li>
                   <li>
-                    • SnapShark Pro on iPhone and iPad is billed by Apple. We
-                    do not receive the card number
+                    • The App Store subscription identifier and renewal date,
+                    so SnapShark Pro paid on iPhone or iPad also unlocks this
+                    website. Card numbers stay with Apple
                   </li>
                 </ul>
                 <p className="text-sm text-muted-foreground mt-2">

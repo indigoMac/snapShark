@@ -27,14 +27,28 @@ export function SubscriptionStatus({
 }: SubscriptionStatusProps) {
   const {
     isPro,
+    billing,
     subscriptionStatus,
     cancelAtPeriodEnd,
     cancelAt,
     lastPaymentFailed,
   } = usePaywall();
+  const billedByApple = billing === 'apple' || billing === 'both';
 
   // Helper function to get status info
   const getStatusInfo = () => {
+    if (isPro && billing === 'apple' && subscriptionStatus !== 'active') {
+      return {
+        status: 'active',
+        color: 'default' as const,
+        icon: <CheckCircle className="w-3 h-3" />,
+        label: 'Pro Active',
+        description:
+          'Billed by Apple on your iPhone. You will not be charged again on the website.',
+        severity: 'success' as const,
+      };
+    }
+
     if (!subscriptionStatus) {
       return {
         status: 'free',
@@ -164,12 +178,19 @@ export function SubscriptionStatus({
             <p className="text-sm text-muted-foreground mt-1">
               {statusInfo.description}
             </p>
+            {billing === 'both' && (
+              <p className="text-sm text-muted-foreground mt-1">
+                This account is also billed by Apple. Cancel the plan you do
+                not want so you are not charged twice.
+              </p>
+            )}
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex gap-2">
-          {isPro && (subscriptionStatus === 'active' || hasPaymentIssue) ? (
+          {isPro &&
+          (subscriptionStatus === 'active' || hasPaymentIssue || billedByApple) ? (
             <>
               {hasPaymentIssue && onRetryPayment && (
                 <Button
@@ -181,15 +202,15 @@ export function SubscriptionStatus({
                   Update Payment
                 </Button>
               )}
-              {onManageSubscription && (
+              {onManageSubscription &&
+                (subscriptionStatus === 'active' || hasPaymentIssue) && (
                 <Button onClick={onManageSubscription} variant="outline">
                   <CreditCard className="w-4 h-4 mr-2" />
                   Manage Subscription
                 </Button>
               )}
             </>
-          ) : (
-            onUpgrade && (
+          ) : !isPro && onUpgrade ? (
               <Button onClick={onUpgrade}>
                 <Crown className="w-4 h-4 mr-2" />
                 {subscriptionStatus === 'canceled' ||
@@ -197,8 +218,7 @@ export function SubscriptionStatus({
                   ? 'Reactivate Pro'
                   : 'Upgrade to Pro'}
               </Button>
-            )
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -258,7 +278,9 @@ export function SubscriptionStatus({
       )}
 
       {/* Pro Features List (when active) */}
-      {isPro && subscriptionStatus === 'active' && !cancelAtPeriodEnd && (
+      {isPro &&
+        (billedByApple ||
+          (subscriptionStatus === 'active' && !cancelAtPeriodEnd)) && (
         <div className="bg-muted/50 p-4 rounded-lg">
           <h4 className="font-medium mb-2">✨ Pro Features Active</h4>
           <div className="grid md:grid-cols-2 gap-2 text-sm text-muted-foreground">

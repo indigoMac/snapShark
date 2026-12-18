@@ -45,6 +45,31 @@ func freePhotoCap() {
     #expect(PlanLimits.canStoreAnotherPhoto(isPro: true, photoCount: 25))
 }
 
+@Test("A paid website account unlocks the phone without a second purchase")
+func websiteProUnlocksPhone() {
+    let account = ProAccess.Account(isPro: true, billing: "website")
+    let access = ProAccess.combine(storeKitPro: false, account: account)
+    #expect(access.isPro)
+    #expect(access.billing == .website)
+}
+
+@Test("An App Store subscription and a website subscription are both recorded")
+func bothPlansStayVisible() {
+    let account = ProAccess.Account(isPro: true, billing: "website")
+    let access = ProAccess.combine(storeKitPro: true, account: account)
+    #expect(access.isPro)
+    #expect(access.billing == .both)
+}
+
+@Test("Signing out leaves only the App Store subscription")
+func signedOutUsesStoreKit() {
+    let access = ProAccess.combine(storeKitPro: true, account: nil)
+    #expect(access.isPro)
+    #expect(access.billing == .apple)
+    let free = ProAccess.combine(storeKitPro: false, account: nil)
+    #expect(!free.isPro)
+}
+
 @Test("Free export caps the long edge")
 func exportCap() {
     #expect(PlanLimits.exportLongEdge(isPro: false, sourceLongEdge: 4000) == 2048)

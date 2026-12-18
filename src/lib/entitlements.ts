@@ -1,26 +1,19 @@
 import { auth } from '@clerk/nextjs/server';
 import { prisma } from './db';
-import { isProStatus } from './subscription';
+import {
+  entitlementFromRecord,
+  FREE_ENTITLEMENTS,
+  type Entitlements,
+} from './billing';
 
-export type Entitlements = {
-  isPro: boolean;
-  plan: string;
-  subscriptionStatus: string | null;
-  currentPeriodEnd: string | null;
-  cancelAtPeriodEnd: boolean;
-};
-
-const FREE_ENTITLEMENTS: Entitlements = {
-  isPro: false,
-  plan: 'free',
-  subscriptionStatus: null,
-  currentPeriodEnd: null,
-  cancelAtPeriodEnd: false,
-};
+export type { Entitlements, ProBilling } from './billing';
+export { FREE_ENTITLEMENTS };
 
 /**
  * Resolves what the signed-in user is entitled to, from our own database rather
  * than from client-supplied state or auth-provider metadata.
+ * Pro is true when the website subscription is active or the App Store
+ * subscription is still paid.
  */
 export async function getEntitlements(): Promise<Entitlements> {
   const { userId } = await auth();
@@ -33,18 +26,13 @@ export async function getEntitlements(): Promise<Entitlements> {
       subscriptionStatus: true,
       currentPeriodEnd: true,
       cancelAtPeriodEnd: true,
+      appleProductId: true,
+      appleExpiresAt: true,
+      appleRevokedAt: true,
     },
   });
 
-  if (!user) return FREE_ENTITLEMENTS;
-
-  return {
-    isPro: user.plan === 'pro' && isProStatus(user.subscriptionStatus),
-    plan: user.plan,
-    subscriptionStatus: user.subscriptionStatus,
-    currentPeriodEnd: user.currentPeriodEnd?.toISOString() ?? null,
-    cancelAtPeriodEnd: user.cancelAtPeriodEnd,
-  };
+  return entitlementFromRecord(user);
 }
 
 /**

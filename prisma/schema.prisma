@@ -13,14 +13,21 @@ model User {
   id          String @id @default(uuid())
   clerkUserId String @unique
 
-  /// Billing state. Stripe is the origin of truth; these columns are the copy
-  /// the app reads, so entitlements can be enforced server-side.
+  /// Website billing, copied from Stripe. Pro is this record or the Apple one.
   stripeCustomerId     String?   @unique
   stripeSubscriptionId String?
   plan                 String    @default("free")
   subscriptionStatus   String?
   currentPeriodEnd     DateTime?
   cancelAtPeriodEnd    Boolean   @default(false)
+
+  /// App Store subscription for the same account. Null until the iPhone app
+  /// sends a verified StoreKit transaction. One Apple transaction, one account.
+  appleOriginalTransactionId String?   @unique
+  appleProductId             String?
+  appleExpiresAt             DateTime?
+  appleRevokedAt             DateTime?
+  appleEnvironment           String?
 
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
