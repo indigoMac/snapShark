@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+---
+
+Before starting a task:
+
+- Review the available skill names and descriptions.
+- Select the most specific skills relevant to the task,
+  project stack, and requested outcome.
+- Read each selected SKILL.md before doing dependent work.
+- Use complementary skills when the task spans multiple areas.
+- If skills overlap, prefer project-specific guidance and
+  explain any material conflict.
+- Briefly state which skills you selected and why.
+- Reconsider skill selection if the task changes.
+
+Do not force an unrelated skill onto a task.
+Verify the result with checks appropriate to the change.
+Report what you verified and any remaining limitations.
